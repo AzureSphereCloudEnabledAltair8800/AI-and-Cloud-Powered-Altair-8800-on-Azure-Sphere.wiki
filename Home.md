@@ -6,6 +6,12 @@ The [Altair 8800](https://en.wikipedia.org/wiki/Altair_8800?azure-portal=true) k
 
 The Altair project can run standalone and is a fantastic safe way to explore machine-level programming, Intel 8080 Assembly programming, along with C and BASIC development.
 
+Optionally, the project integrates free weather and pollution cloud services from [Open Weather Map](http://openweathermap.org), along with [Azure IoT Central](https://azure.microsoft.com/en-au/services/iot-central/), and [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/). The following reports were generated from data published by the Altair emulator using data sourced from Open Weather Map.
+
+| IoT Central Sydney pollution report | Azure Anomaly Detection report|
+|------|-----|
+| ![The images shows pollution report for Sydney](media/iot_central_pollution_report.png) | ![The following images shows temperature based anomalies](media/univariate-anomalies.png) |
+
 ## What's new in version 2
 
 This is version 2 of the Azure Sphere Cloud Enabled Altair 8800 and shares the same code base as the [Cloud-Enabled Altair 8800 Emulator](https://github.com/gloveboxes/Altair8800.Emulator.UN-X) project that runs on Windows, Linux, macOS, and Raspberry Pi.
