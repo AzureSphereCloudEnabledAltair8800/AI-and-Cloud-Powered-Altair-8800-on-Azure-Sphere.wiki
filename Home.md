@@ -30,7 +30,7 @@ The main differences in version 2 are:
 - The main project documentation is maintained at [cloud-enabled Altair 8800 emulator wiki](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki).
 - All the source code is provided under an MIT License, and contributions are very welcome.
 
-## Supported devices
+## Run your own Altair
 
 The Altair emulator is supported on Azure Sphere devices from Avnet and Seeed Studio. If an Azure Sphere device is paired with the [Altair front panel kit](https://github.com/AzureSphereCloudEnabledAltair8800/AzureSphereAltair8800.Hardware) or the [Mikroe Altair Retro Click](https://www.mikroe.com/blog/8800-retro-click), the Altair address and data bus activity is displayed.
 
@@ -82,12 +82,13 @@ The following tables shows output port numbers and port data values. Typically, 
 
 | Port | Port data  | Loads |
 |------|-------|:---------|
+| 29   | 0-255 | Set timer period in milliseconds |
 | 30   | 0-255 | Set timer period in seconds |
 | 33   | ASCII | CopyX filename |
 | 41   | 0     | System tick count |
 | 42   | 0     | Current [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) date and time |
 | 43   | 0     | Current local date and time |
-| 44   | 0     | Random number seed between -32000 and 32000 |
+| 44   | 0     | Generates a random number between -32000 and 32000 |
 
 #### Weather ports
 
@@ -159,13 +160,26 @@ The following tables shows output port numbers and port data values. Typically, 
 | 63   | 0      | Loads onboard temperature |
 | 63   | 1      | Loads onboard pressure |
 
+
+#### Display 8x8 LED panel ports
+
+| Port | Port data  | Loads |
+|------|-------|:---------|
+| 80   | 0, 1, 2 | 0 = Bus mode, 1 = Font mode, 2 = Bitmap mode 
+| 81   | 0, 1, 2 | 8x8 LED Panel RGB color. 0 = Red, 1 = Green, 2 = Blue |
+| 82   | 0..255 | Set 8x8 LED Panel Red palette |
+| 83   | 0..255 | Set 8x8 LED Panel Green palette |
+| 84   | 0..255 | Set 8x8 LED Panel Blue palette |
+| 85   | 0..255 | Display ASCII character |
+
 ### Input ports
 
 Typically, input ports will read data loaded by an output port.
 
 | Port | Description |
 |------|-------------|
-| 30   | Query timer status. Enabled or expired (true or false) |
+| 29   | Query milliseconds timer status. Enabled or expired (true or false) |
+| 30   | Query seconds timer status. Enabled or expired (true or false) |
 | 31   | Query publish json pending status. Enabled or expired (true or false) |
 | 32   | Query publish weather pending status. Enabled or expired (true or false) |
 | 33   | CopyX end-of-file (true or false) |
@@ -184,7 +198,7 @@ The following code snippets use the Intel 8080 IO ports. The code samples includ
 
 ### Assembler access to Intel 8080 IO Ports
 
-The following assembly code demonstrates the use of the Intel 8080 IO port 30 timer. This is a snippet of the sleep.asm sample included on drive A: of the Altair emulator.
+The following assembly code demonstrates the use of the Intel 8080 IO port 30 timer. The code sets a 2 second delay, and then waits for the timer to expire. This is a snippet of the **SLEEP.ASM** sample included on drive B: of the Altair emulator.
 
 ```asm
       ORG 0100H   ;CP/M base of TPA (transient program area)
@@ -199,7 +213,7 @@ BACK: RET
 
 ### BSD C access to Intel 8080 IO Ports
 
-The following C code demonstrates the use of the Intel 8080 IO port 30 timer. This is a snippet of the hw.c sample included on drive A: of the Altair emulator.
+The following C code demonstrates the use of the Intel 8080 IO port 30 timer. The code sets a 1 second delay, and then waits for the timer to expire. This is a snippet of the **HW.C** sample included on drive B: of the Altair emulator.
 
 ```c
 outp(30,1);      /* Enable delay for 1 second */
@@ -208,7 +222,9 @@ while(inp(30));  /* Wait for delay to expire */
 
 ### BASIC access to Intel 8080 IO Ports
 
-The following BASIC code demonstrates the use of the Intel 8080 IO port 30 timer. This is a snippet of the COUNT.BAS sample included on drive A: of the Altair emulator.
+The following BASIC code demonstrates the use of the Intel 8080 IO port 30 timer. The code sets a 1 second delay, and then waits for the timer to expire. This is a snippet of the **COUNT.BAS** sample included on drive A: of the Altair emulator.
+
+#### Delay IO ports
 
 ```basic
 900 REM This sleep subroutine sleeps or delays for 1 second
@@ -217,7 +233,9 @@ The following BASIC code demonstrates the use of the Intel 8080 IO port 30 timer
 1200 RETURN
 ```
 
-The following BASIC code demonstrates the use of Intel 8080 output port 35 to load the current temperature, and input port to read the temperature. This is a snippet of the WEATHER.BAS sample included on drive A: of the Altair emulator.
+#### Weather IO ports
+
+The following BASIC code demonstrates the use of Intel 8080 output port 35 to load the current temperature, and input port to read the temperature. This is a snippet of the **WEATHER.BAS** sample included on drive A: of the Altair emulator.
 
 ```BASIC
 500 PORT = 34 : REM Set the output port number
@@ -233,4 +251,41 @@ The following BASIC code demonstrates the use of Intel 8080 output port 35 to lo
 5200 IF C = 0 THEN RETURN
 5300 RSTRING$ = RSTRING$ + CHR$(C)
 5400 GOTO 5100
+```
+
+#### Font support
+
+The following example shows how to use the Intel 8080 IO ports to display characters on the Pi Sense HAT or Retro Click 8x8 LED panels. To understand IO ports, refer to the [io_ports.c](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/blob/main/AltairHL_emulator/io_ports.c) source code. This example is included on drive A: in a file named **FONT.BAS**.
+
+```basic
+100 REM 8x8 LED Panel Demo
+200 OUT 80,1 : REM Flip the 8x8 LED panel to FONT mode
+300 FOR J = 1 TO 10
+400 FOR I = 33 TO 122
+500 OUT 81, I MOD 3 : REM Cycle font color
+600 OUT 85, I : REM Display character on the 8x8 LED panel
+700 PRINT CHR$(I)
+800 OUT 29, 250 : WAIT 29, 1, 1 : REM Pause for 250 milliseconds
+900 NEXT I
+1000 NEXT J
+1100 OUT 80,0
+```
+
+#### Azure Sphere Blinky
+
+The following example shows how to use the Intel 8080 IO ports to blink LEDs on an Azure Sphere. To understand how IO ports are implemented, refer to the [io_ports.c](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/blob/main/AltairHL_emulator/io_ports.c) source code.
+
+```basic
+5 OUT 80, 1 : REM switch display to font mode
+10 WHILE 1=1 : REM Loop forever
+20 OUT 60, 1 : REM switch on the red LED
+30 OUT 29, 250 : WAIT 29, 1, 1 : REM delay 250 milliseconds
+40 OUT 61, 1 : REM switch on the green LED
+50 OUT 29, 250 : WAIT 29, 1, 1 : REM delay 250 milliseconds
+60 OUT 62, 1 : REM switch on the blue LED
+70 OUT 29, 250 : WAIT 29, 1, 1 : REM delay 250 milliseconds
+80 OUT 60, 0 : OUT 61, 0 : OUT 62, 0 : REM Turn off all LEDs
+85 OUT 29, 250 : WAIT 29, 1, 1 : REM delay 250 milliseconds
+90 WEND
+100 OUT 80, 0 : REM switch display to bus mode
 ```
