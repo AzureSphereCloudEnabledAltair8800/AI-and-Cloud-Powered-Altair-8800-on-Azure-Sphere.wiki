@@ -96,7 +96,7 @@ Ensure the MikroE SD Card click is plugged in Click Socket 1 on the Avnet Azure 
 
 ## CMakeList configuration
 
-Open the **AltairHL_emulator** folder is Visual Studio Code.
+Open the **AltairHL_emulator** folder with Visual Studio Code.
 
 1. Update the CMakeList.txt configuration file
 
@@ -132,7 +132,100 @@ Open the **AltairHL_emulator** folder is Visual Studio Code.
     ###################################################################################################################
     ```
 
-1. Deploy the Altair emulator to the Azure Sphere.
+## Azure Sphere security configuration
+
+The Altair connects to a number of services and these need to be declared in the **app_manifest.json** file.
+
+To connect the Altair to IoT Central you need to declare:
+
+- The IoT ID Scope
+- The IoT Central URLs
+- Your Azure Sphere Tenant ID
+
+To connect the Altair to Open Weather Map weather and pollution services you need to declare:
+
+- The Open Weather Map API key
+
+To connect the Altair emulator to retro games repo you need to declare:
+
+- The CopyX URL command argument
+- The COPYX URL allowed connection
+
+The URL for the retro games repo is [https://raw.githubusercontent.com/AzureSphereCloudEnabledAltair8800/RetroGames/main](https://raw.githubusercontent.com/AzureSphereCloudEnabledAltair8800/RetroGames/main).
+
+To learn how you can use CopyX to edit files with Visual Studio, refer to [Edit Files](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki/12-Editing-files).
+
+```json
+{
+  "SchemaVersion": 1,
+  "Name": "AltairHL_emulator",
+  "ComponentId": "ac8d863a-4424-11eb-b378-0242ac130002",
+  "EntryPoint": "/bin/app",
+  "CmdArgs": [
+    "--ScopeID",
+    "REPLACE_WITH_YOUR_WITH_YOUR_ID_SCOPE",
+    "-o",
+    "REPLACE_WITH_YOUR_OPEN_WEATHER_MAP_API_KEY",
+    "-u",
+    "REPLACE_WITH_YOUR_COPYX_URL"
+  ],
+  "Capabilities": {
+    //  Uncomment the following line to enable SPI on ISU1 for the Altair Front Panel
+    // "SpiMaster": [ "$MT3620_ISU1_SPI" ],
+    "MutableStorage": {
+      "SizeKB": 64
+    },
+    "Gpio": [
+      "$AZURE_CONNECTED_LED",
+      "$SWITCHES_LOAD",
+      "$SWITCHES_CHIP_SELECT",
+      "$LED_MASTER_RESET",
+      "$LED_STORE",
+      "$LED_OUTPUT_ENABLE",
+      "$BUTTON_A",
+      "$BUTTON_B",
+      "$LED_RED",
+      "$LED_GREEN",
+      "$LED_BLUE"
+    ],
+    "PowerControls": [
+      "SetPowerProfile"
+    ],
+    "AllowedTcpServerPorts": [
+      8082
+    ],
+    "I2cMaster": [
+      "$ISU2"
+    ],
+    "AllowedConnections": [
+      "global.azure-devices-provisioning.net",
+      "api.openweathermap.org",
+      "get.geojs.io",
+      "REPLACE_WITH_YOUR_IOT_CENTRAL_URLS",
+      "REPLACE_WITH_YOUR_COPYX_URL"
+    ],
+    "DeviceAuthentication": "REPLACE_WITH_YOUR_AZURE_SPHERE_TENANT_ID",
+    "AllowedApplicationConnections": [
+      "2e319eae-7be5-4a0c-ba47-9353aa6ca96a",
+      "9b684af8-21b9-42aa-91e4-621d5428e497",
+      "005180bc-402f-4cb3-a662-72937dbcde47",
+      "6583cf17-d321-4d72-8283-0b7c5b56442b"
+    ]
+  },
+  "ApplicationType": "Default"
+}
+```
+
+### Enable Front Panel kit
+
+If you have built an Altair Front Panel, you need to enable Azure Sphere SPI on ISU1.  Open the **app_manifest.json** file and uncomment the following line.
+
+```text
+//  Uncomment the following line to enable SPI on ISU1 for the Altair Front Panel
+// "SpiMaster": [ "$MT3620_ISU1_SPI" ],
+```
+
+## Deploy the Altair emulator to the Azure Sphere.
 
     1. Ensure **Release** configuration is selected.
     1. Press <kbd>ctrl+F5</kbd> to compile and deploy the Altair emulation application to your Azure Sphere.
