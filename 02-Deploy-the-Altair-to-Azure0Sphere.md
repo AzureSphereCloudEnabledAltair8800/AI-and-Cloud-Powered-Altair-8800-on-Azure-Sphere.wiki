@@ -146,9 +146,7 @@ To connect the Altair to IoT Central you need to declare:
 
 ### Open Weather Map weather and pollution service
 
-To connect the Altair to Open Weather Map weather and pollution services you need to declare:
-
-- The Open Weather Map API key
+To connect the Altair to Open Weather Map weather and pollution services you need to declare the Open Weather Map API key. For more information about create Open Weather Map API keys, refer to [Connect Open Weather Map](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki/07-Create-weather-service-keys)
 
 ### CopyX Configuration
 
