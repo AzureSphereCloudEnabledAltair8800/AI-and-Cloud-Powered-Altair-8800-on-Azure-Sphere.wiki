@@ -136,7 +136,7 @@ Open the **AltairHL_emulator** folder with Visual Studio Code.
 
 ### IoT Central
 
-The Altair connects to a number of services and these need to be declared in the **app_manifest.json** file.
+The Altair connects to a number of services and these need to be declared in the **app_manifest.json** file otherwise the Altair emulator will not be able to connect to services.
 
 To connect the Altair to IoT Central you need to declare:
 
