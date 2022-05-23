@@ -138,11 +138,15 @@ The Altair connects to a number of services and these need to be declared in the
 
 ### IoT Central
 
+For information on connecting Azure Sphere to IoT Central, refer to [Set up Azure IoT Central to work with Azure Sphere](https://docs.microsoft.com/azure-sphere/app-development/setup-iot-central?tabs=cliv2beta).
+
 To connect the Altair to IoT Central you need to declare:
 
 - The IoT ID Scope
 - The IoT Central URLs
 - Your Azure Sphere Tenant ID
+
+
 
 ### Open Weather Map weather and pollution service
 
