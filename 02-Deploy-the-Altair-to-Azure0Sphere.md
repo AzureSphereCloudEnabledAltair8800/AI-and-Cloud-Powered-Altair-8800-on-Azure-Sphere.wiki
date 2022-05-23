@@ -134,6 +134,8 @@ Open the **AltairHL_emulator** folder with Visual Studio Code.
 
 ## Azure Sphere security configuration
 
+### IoT Central
+
 The Altair connects to a number of services and these need to be declared in the **app_manifest.json** file.
 
 To connect the Altair to IoT Central you need to declare:
@@ -142,9 +144,17 @@ To connect the Altair to IoT Central you need to declare:
 - The IoT Central URLs
 - Your Azure Sphere Tenant ID
 
+### Open Weather Map weather and pollution service
+
 To connect the Altair to Open Weather Map weather and pollution services you need to declare:
 
 - The Open Weather Map API key
+
+### CopyX Configuration
+
+CopyX enables you to copy files from a HTTP server to the Altair emulator filesystem. You can copy files from the retro games repo or serve files from VS Code.
+
+#### Retro games repo
 
 To connect the Altair emulator to retro games repo you need to declare:
 
@@ -153,7 +163,13 @@ To connect the Altair emulator to retro games repo you need to declare:
 
 The URL for the retro games repo is [https://raw.githubusercontent.com/AzureSphereCloudEnabledAltair8800/RetroGames/main](https://raw.githubusercontent.com/AzureSphereCloudEnabledAltair8800/RetroGames/main).
 
+#### Edit and serve files from VS Code
+
 To learn how you can use CopyX to edit files with Visual Studio, refer to [Edit Files](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki/12-Editing-files).
+
+### Default app_manifest.json
+
+The following is default project app_manifest.json file. Open the Altair emulator app_manifest.json file and update.
 
 ```json
 {
