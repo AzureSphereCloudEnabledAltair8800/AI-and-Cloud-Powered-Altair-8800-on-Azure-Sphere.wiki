@@ -183,6 +183,14 @@ The following tables shows output port numbers and port data values. Typically, 
 | 83   | 0..255 | Set 8x8 LED Panel Green palette |
 | 84   | 0..255 | Set 8x8 LED Panel Blue palette |
 | 85   | 0..255 | Display ASCII character |
+| 90   | 0..255 | Set row 0 bitmap |
+| 91   | 0..255 | Set row 1 bitmap |
+| 92   | 0..255 | Set row 2 bitmap |
+| 93   | 0..255 | Set row 3 bitmap |
+| 94   | 0..255 | Set row 4 bitmap |
+| 95   | 0..255 | Set row 5 bitmap |
+| 96   | 0..255 | Set row 6 bitmap |
+| 97   | 0..255 | Set row 7 bitmap |
 
 ### Input ports
 
