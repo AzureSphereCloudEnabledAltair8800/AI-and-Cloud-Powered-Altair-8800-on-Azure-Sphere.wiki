@@ -159,13 +159,25 @@ The following tables shows output port numbers and port data values. Typically, 
 | 62   | 1 or 0 | Turn Blue LED on or off |
 | 63   | 0      | Loads onboard temperature |
 | 63   | 1      | Loads onboard pressure |
+| 63   | 2      | Loads onboard light sensor |
+| 64   | 0      | Loads accelerometer X axis |
+| 64   | 1      | Loads accelerometer Y axis |
+| 64   | 2      | Loads accelerometer Z axis |
+| 64   | 3      | Calibrate then start accelerometer |
+| 64   | 4      | Stop the accelerometer readings |
+| 64   | 5      | One off accelerometer reading |
 
+#### General ports
+
+| Port | Port data  | Loads |
+|------|-------|:---------|
+| 70   | 0     | Loads Altair emulator version number |
 
 #### Display 8x8 LED panel ports
 
 | Port | Port data  | Loads |
 |------|-------|:---------|
-| 80   | 0, 1, 2 | 0 = Bus mode, 1 = Font mode, 2 = Bitmap mode 
+| 80   | 0, 1, 2 | 0 = Bus mode, 1 = Font mode, 2 = Bitmap mode
 | 81   | 0, 1, 2 | 8x8 LED Panel RGB color. 0 = Red, 1 = Green, 2 = Blue |
 | 82   | 0..255 | Set 8x8 LED Panel Red palette |
 | 83   | 0..255 | Set 8x8 LED Panel Green palette |
