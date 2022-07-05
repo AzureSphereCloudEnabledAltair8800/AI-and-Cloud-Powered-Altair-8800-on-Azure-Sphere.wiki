@@ -193,8 +193,9 @@ The following tables shows output port numbers and port data values. Typically, 
 | 97   | 0..255 | Set row 7 bitmap |
 | 98   | 0..63 | Turn pixel n on |
 | 99   | 0..63 | Turn pixel n off |
-| 100   | 0 | Clear, turn all pixels off |
-| 101   | 0 | Draw bitmap |
+| 100   | 0..63 | Pixel flip |
+| 101   | 0 | Clear, turn all pixels off |
+| 102   | 0 | Draw bitmap |
 
 ### Input ports
 
