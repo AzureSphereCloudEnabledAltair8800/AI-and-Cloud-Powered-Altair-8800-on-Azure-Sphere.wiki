@@ -1,4 +1,4 @@
-# Welcome to the AzureSphereAltair8800 Ver 2 Wiki
+# Welcome to the AI and Cloud Powered Altair 8800 on Azure Sphere Wiki
 
 Welcome to the Altair 8800 emulator repo. If you're interested in [retrocomputing](https://en.wikipedia.org/wiki/Retrocomputing), software development, AI, cloud services, and climate monitoring you've arrived at the right repo.
 
