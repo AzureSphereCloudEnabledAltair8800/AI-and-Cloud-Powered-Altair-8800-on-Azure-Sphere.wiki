@@ -77,6 +77,8 @@ Ensure the MikroE SD Card click is plugged in Click Socket 1 on the Avnet Azure 
 
 #### Format the SD Card
 
+**NOTE THE FORMATTING PROCESS HAS CHANGED AND THE DOCS WILL UP UPDATED BY JULY 14 2022**
+
 1. Open a Terminal windows and navigate to the **AltairRT_imagepackages** folder.
 1. Run the following command to deploy the SD Card format drive A: service.
 
